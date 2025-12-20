@@ -1,10 +1,14 @@
 
 #include <gtkmm.h>
+/**gtkmm programs must include certain gtkmm headers; gtkmm.h includes the entire gtkmm kit. */
 
 class MyWindow : public Gtk::Window
 {
 public:
-  MyWindow();
+  MyWindow(); /*Default constructor
+    
+  
+  */
 };
 
 MyWindow::MyWindow()
