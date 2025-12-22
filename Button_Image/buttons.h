@@ -1,24 +1,17 @@
-#ifndef  BUTTON_IMAGE_H
+#ifndef BUTTON_IMAGE_H
 #define BUTTON_IMAGE_H
 
-#include <>gtkmm/window.h>
-#include <>gtkmm/button.h>
-#include <>gtkmm/image.h>
-#include <>gtkmm/box.h>
-
+#include <gtkmm/window.h>
+#include <gtkmm/button.h>
 
 class ButtonImageWindow : public Gtk::Window {
 public:
     ButtonImageWindow();
-    virtual ~ButtonImageWindow();
+    ~ButtonImageWindow() override;
 
-    protected:
-    // Signal handlers
-    void on_button_clicked();       
-
-    // Member widgets
-    GTK::Button m_button;
+protected:
+    void on_button_clicked();
+    Gtk::Button m_button;
 };
 
-#endif //  BUTTON_IMAGE_H
-
+#endif

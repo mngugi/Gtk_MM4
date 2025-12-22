@@ -1,47 +1,39 @@
 #include "buttons.h"
-#include <gtkmm-4.0/box.h>
-#include <gtkmm-4.0/image.h>
-#include <gtkmm-4.0/button.h>
-#include <gtkmm-4.0/label.h>
+#include <gtkmm/box.h>
+#include <gtkmm/image.h>
+#include <gtkmm/label.h>
+#include <iostream>
 
 ButtonImageWindow::ButtonImageWindow()
-
 {
-    // Set the title and border of the window
-    set_title("Button Image Example");
-    set_border_width(10);
+    set_title("GTKmm 4 Button with XPM Image");
+    set_default_size(400, 200);
 
-    // Create a vertical box to hold the button
-    auto vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 5);
-    set_child(*vbox);
-    // Create an image to display on the button
-    auto pmap = Gtk::make_managed<Gtk::Image>("info.xpm");
-    auto plabel = Gtk::make_managed<Gtk::Label>("Cool Button");
+    auto image = Gtk::make_managed<Gtk::Image>("openfile.xpm");
+    auto label = Gtk::make_managed<Gtk::Label>("Click Me");
 
-    // Create a button with the image and label
-    m_button.set_image(*pmap);
-    m_button.set_label("Cool Button");
-    vbox->append(m_button);
+    auto box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 5);
+    box->append(*image);
+    box->append(*label);
 
-    m_button.set_child(*plabel);
-    set_title("Button with Image Example");
+    m_button.set_child(*box);
+    m_button.signal_clicked().connect(
+        sigc::mem_fun(*this, &ButtonImageWindow::on_button_clicked)
+    );
 
-    m_button.signal_clicked().connect(sigc::mem_fun(*this,
-                &ButtonImageWindow::on_button_clicked));
-
-    m_button.set_margin_top(10);
-    m_button.set_margin_bottom(10);
-    m_button.set_margin_start(10);
-    m_button.set_margin_end(10);
-
-    ButtonImageWindow::~ButtonImageWindow()
+    set_child(m_button);
 }
+
+// -------------------------------
+// Define the missing function
+// -------------------------------
 void ButtonImageWindow::on_button_clicked()
 {
-    // Handle button click event
+    // Do something when button is clicked
     std::cout << "Button clicked!" << std::endl;
 }
 
-{
-    // Destructor
-}
+// -------------------------------
+// Define the destructor
+// -------------------------------
+ButtonImageWindow::~ButtonImageWindow() = default;
